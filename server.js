@@ -1,5 +1,5 @@
 const express=require('express'),session=require('express-session'),SQLiteStore=require('connect-sqlite3')(session),Database=require('better-sqlite3'),bcrypt=require('bcryptjs'),helmet=require('helmet'),rateLimit=require('express-rate-limit'),multer=require('multer'),path=require('path'),fs=require('fs');
-const app=express(),PORT=process.env.PORT||3000,DATA=process.env.DATA_DIR||'/var/data',UPLOADS=path.join(DATA,'uploads');
+const app=express(),PORT=process.env.PORT||3000,DATA=process.env.DATA_DIR||path.join(__dirname,'.data'),UPLOADS=path.join(DATA,'uploads');
 fs.mkdirSync(DATA,{recursive:true});fs.mkdirSync(UPLOADS,{recursive:true});
 if(!process.env.SESSION_SECRET||!process.env.ADMIN_PASSWORD){console.error('Set SESSION_SECRET and ADMIN_PASSWORD');process.exit(1)}
 if(process.env.NODE_ENV==='production'&&process.env.ADMIN_PASSWORD.length<14){console.error('Production ADMIN_PASSWORD must be at least 14 characters');process.exit(1)}
